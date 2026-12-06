@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sidescroller Kingdom — a side-scrolling kingdom management game." />
+    <title>Sidescroller Kingdom</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div id="game"></div>
+
+      <div id="hud" aria-live="polite">
+        <div class="hud-top">
+          <div class="panel day">
+            <span class="k">Day</span>
+            <span class="v" id="hud-day">1</span>
+            <span class="phase" id="hud-phase">Daylight</span>
+            <div class="track"><span id="hud-clock"></span></div>
+          </div>
+
+          <div class="panel coins">
+            <i class="coin" aria-hidden="true"></i>
+            <span class="v" id="hud-coins">9</span>
+            <span class="cap">/<b id="hud-cap">10</b></span>
+          </div>
+
+          <div class="panel crowns" id="hud-crowns" title="Crown integrity"></div>
+
+          <div class="panel age">
+            <span class="k" id="hud-age">Age I</span>
+            <span class="vsmall" id="hud-age-sub">First Fires</span>
+          </div>
+
+          <div class="panel scout" id="hud-scout">
+            <span class="k">Watch</span>
+            <span class="threat calm" id="hud-scout-threat">Quiet</span>
+            <div class="chips" id="hud-scout-chips"></div>
+          </div>
+
+          <div class="panel captives hidden" id="hud-captives" title="Captives waiting at the camps">
+            <span class="cageicon" aria-hidden="true"></span>
+            <span class="v small" id="hud-captive-count">0</span>
+          </div>
+
+          <button class="icon" id="hud-mute" aria-label="Mute sound">♪</button>
+          <button class="icon" id="hud-pause" aria-label="Pause game">II</button>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="roles" id="hud-roles">
+            <span class="roles-label">Recruit as</span>
+            <button class="role active" data-role="builder"><kbd>1</kbd> Builder <em>2</em></button>
+            <button class="role" data-role="archer"><kbd>2</kbd> Archer <em>3</em></button>
+            <button class="role" data-role="farmer"><kbd>3</kbd> Farmer <em>2</em></button>
+          </div>
+          <div class="prompt" id="hud-prompt"></div>
+        </div>
+
+        <div class="event" id="hud-event"></div>
+        <div class="toasts" id="hud-toasts"></div>
+      </div>
+
+      <div id="modal" class="modal hidden">
+        <div class="card" id="modal-card"></div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
